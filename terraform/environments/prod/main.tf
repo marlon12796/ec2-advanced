@@ -54,3 +54,24 @@ module "compute" {
   ec2_instance_profile_name = module.iam.ec2_instance_profile_name
   user_data_path            = "${path.module}/../../../scripts/user-data.sh"
 }
+
+module "alb" {
+  source = "../../modules/alb"
+
+  name_prefix           = local.name_prefix
+  vpc_id                = module.networking.vpc_id
+  public_subnet_ids     = module.networking.public_subnet_ids
+  alb_security_group_id = module.security_groups.alb_security_group_id
+}
+
+module "asg" {
+  source = "../../modules/asg"
+
+  name_prefix        = local.name_prefix
+  private_subnet_ids = module.networking.private_subnet_ids
+  launch_template_id = module.compute.launch_template_id
+  target_group_arn   = module.alb.target_group_arn
+  min_size           = var.asg_min_size
+  max_size           = var.asg_max_size
+  desired_capacity   = var.asg_min_size
+}
