@@ -1,0 +1,19 @@
+resource "aws_launch_template" "webapp" {
+  name_prefix   = "${var.name_prefix}-lt-"
+  image_id      = data.aws_ami.al2023.id
+  instance_type = var.instance_type
+  iam_instance_profile {
+    name = var.ec2_instance_profile_name
+  }
+  user_data = filebase64(var.user_data_path)
+  tag_specifications {
+    resource_type = "instance"
+    tags = {
+      Name    = "${var.name_prefix}-ec2"
+      Project = "webapp"
+    }
+  }
+  tags = {
+    Name = "${var.name_prefix}-lt"
+  }
+}
