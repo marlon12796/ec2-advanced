@@ -75,3 +75,13 @@ module "asg" {
   max_size           = var.asg_max_size
   desired_capacity   = var.asg_min_size
 }
+
+module "monitoring" {
+  source = "../../modules/monitoring"
+
+  name_prefix          = local.name_prefix
+  aws_region           = var.aws_region
+  asg_name             = module.asg.asg_name
+  cw_agent_config_path = "${path.module}/../../../scripts/cloudwatch-agent-config.json"
+  alert_email          = var.alert_email
+}

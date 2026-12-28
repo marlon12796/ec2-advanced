@@ -39,3 +39,9 @@ variable "asg_max_size" {
   type        = number
   default     = 4
 }
+
+variable "alert_email" {
+  description = "Email address for SNS high-CPU alerts"
+  type        = string
+  default     = ""
+}
