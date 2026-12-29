@@ -85,3 +85,9 @@ module "monitoring" {
   cw_agent_config_path = "${path.module}/../../../scripts/cloudwatch-agent-config.json"
   alert_email          = var.alert_email
 }
+
+module "cloudtrail" {
+  source = "../../modules/cloudtrail"
+
+  name_prefix = local.name_prefix
+}

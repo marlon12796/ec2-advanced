@@ -31,7 +31,7 @@ variable "instance_type" {
 variable "asg_min_size" {
   description = "Minimum number of EC2 instances in ASG"
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "asg_max_size" {

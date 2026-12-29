@@ -64,9 +64,7 @@ systemctl daemon-reload
 systemctl enable webapp
 systemctl start webapp
 
-# # 5. Start CloudWatch Agent if config exists
-if [ -f /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json ]; then
-  /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
-    -a fetch-config -m ec2 -s \
-    -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
-fi
+# 5. Start CloudWatch Agent fetching config directly from SSM Parameter Store
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
+  -a fetch-config -m ec2 -s \
+  -c ssm:/ecs-advanced-webapp-prod/cloudwatch-agent-config || true

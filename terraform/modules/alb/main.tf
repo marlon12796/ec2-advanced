@@ -10,7 +10,7 @@ resource "aws_lb" "webapp" {
   }
 
 }
-resource "aws_alb_target_group" "webapp" {
+resource "aws_lb_target_group" "webapp" {
   name     = "${var.name_prefix}-tg"
   port     = var.app_port
   protocol = "HTTP"
@@ -35,6 +35,6 @@ resource "aws_lb_listener" "http" {
   protocol          = "HTTP"
   default_action {
     type             = "forward"
-    target_group_arn = aws_alb_target_group.webapp.arn
+    target_group_arn = aws_lb_target_group.webapp.arn
   }
 }

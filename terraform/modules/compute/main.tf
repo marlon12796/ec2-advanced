@@ -5,7 +5,8 @@ resource "aws_launch_template" "webapp" {
   iam_instance_profile {
     name = var.ec2_instance_profile_name
   }
-  user_data = filebase64(var.user_data_path)
+  vpc_security_group_ids = [var.ec2_security_group_id]
+  user_data              = filebase64(var.user_data_path)
   tag_specifications {
     resource_type = "instance"
     tags = {
