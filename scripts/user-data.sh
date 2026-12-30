@@ -1,5 +1,5 @@
 #!/bin/bash
-# set -euxo pipefail
+set -euxo pipefail
 # 1. Install Python 3, pip, and CloudWatch Agent (Amazon Linux 2023)
 dnf update -y
 dnf install -y python3 python3-pip amazon-cloudwatch-agent

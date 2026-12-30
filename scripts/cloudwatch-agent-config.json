@@ -9,6 +9,9 @@
       "AutoScalingGroupName": "${aws:AutoScalingGroupName}",
       "InstanceId": "${aws:InstanceId}"
     },
+    "aggregation_dimensions": [
+      ["AutoScalingGroupName"]
+    ],
     "metrics_collected": {
       "mem": {
         "measurement": [
