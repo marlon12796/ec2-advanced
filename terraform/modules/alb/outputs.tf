@@ -12,3 +12,8 @@ output "target_group_arn" {
   description = "ARN of the ALB Target Group"
   value       = aws_lb_target_group.webapp.arn
 }
+
+output "alb_arn_suffix" {
+  description = "ARN suffix of the ALB for CloudWatch metrics"
+  value       = aws_lb.webapp.arn_suffix
+}

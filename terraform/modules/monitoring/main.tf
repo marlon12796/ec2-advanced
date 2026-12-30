@@ -38,3 +38,61 @@ resource "aws_cloudwatch_metric_alarm" "high_cpu" {
     AutoScalingGroupName = var.asg_name
   }
 }
+
+# 4. CloudWatch Dashboard (dynamic IDs)
+resource "aws_cloudwatch_dashboard" "webapp" {
+  dashboard_name = "${var.name_prefix}-dashboard"
+
+  dashboard_body = jsonencode({
+    widgets = [
+      {
+        type   = "metric"
+        x      = 0
+        y      = 0
+        width  = 8
+        height = 6
+        properties = {
+          title   = "Memory Utilization (%)"
+          view    = "timeSeries"
+          stacked = false
+          region  = var.aws_region
+          stat    = "Average"
+          period  = 60
+          metrics = [["EC2MonitoredWebApp", "mem_used_percent", "AutoScalingGroupName", var.asg_name]]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 8
+        y      = 0
+        width  = 8
+        height = 6
+        properties = {
+          title   = "ALB Request Count"
+          view    = "timeSeries"
+          stacked = false
+          region  = var.aws_region
+          stat    = "Sum"
+          period  = 60
+          metrics = var.alb_arn_suffix != "" ? [["AWS/ApplicationELB", "RequestCount", "LoadBalancer", var.alb_arn_suffix]] : []
+        }
+      },
+      {
+        type   = "metric"
+        x      = 16
+        y      = 0
+        width  = 8
+        height = 6
+        properties = {
+          title   = "ASG Average CPU (%)"
+          view    = "timeSeries"
+          stacked = false
+          region  = var.aws_region
+          stat    = "Average"
+          period  = 60
+          metrics = [["AWS/EC2", "CPUUtilization", "AutoScalingGroupName", var.asg_name]]
+        }
+      }
+    ]
+  })
+}

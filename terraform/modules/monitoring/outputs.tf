@@ -7,9 +7,7 @@ output "sns_topic_arn" {
   description = "ARN of the SNS alerts topic"
   value       = aws_sns_topic.alerts.arn
 }
-resource "aws_cloudwatch_dashboard" "webapp" {
-  count = var.dashboard_json_path != "" ? 1 : 0
-
-  dashboard_name = "${var.name_prefix}-dashboard"
-  dashboard_body = file(var.dashboard_json_path)
+output "dashboard_name" {
+  description = "Name of the CloudWatch Dashboard"
+  value       = aws_cloudwatch_dashboard.webapp.dashboard_name
 }

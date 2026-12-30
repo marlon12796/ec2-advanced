@@ -60,6 +60,7 @@ module "monitoring" {
   name_prefix          = local.name_prefix
   aws_region           = var.aws_region
   asg_name             = module.asg.asg_name
+  alb_arn_suffix       = module.alb.alb_arn_suffix
   cw_agent_config_path = "${path.module}/../../../scripts/cloudwatch-agent-config.json"
   alert_email          = var.alert_email
 }

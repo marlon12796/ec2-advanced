@@ -25,6 +25,12 @@ variable "alert_email" {
   type        = string
   default     = ""
 }
+
+variable "alb_arn_suffix" {
+  description = "ARN suffix of the ALB for CloudWatch RequestCount widget"
+  type        = string
+  default     = ""
+}
 variable "dashboard_json_path" {
   description = "Path to exported CloudWatch dashboard JSON (optional)"
   type        = string
