@@ -18,6 +18,10 @@ This is the "native AWS" half of a pair. The companion project, [serverless-moni
 
 See the full architecture diagram in [architecture.md](./architecture.md).
 
+## Logging operations
+
+See [EC2 logging and retention](./docs/logging.md) for log destinations, retention, deployment, and verification steps.
+
 ## What You Will Learn
 
 - How to design a VPC with public and private subnets, an Internet Gateway, and a NAT Gateway

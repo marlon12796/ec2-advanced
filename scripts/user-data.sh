@@ -1,10 +1,10 @@
-#!/bin/bash
-set -euxo pipefail
-# 1. Install Python 3, pip, and CloudWatch Agent (Amazon Linux 2023)
+# #!/bin/bash
+# set -euxo pipefail
+# # 1. Install Python 3, pip, and CloudWatch Agent (Amazon Linux 2023)
 dnf update -y
 dnf install -y python3 python3-pip amazon-cloudwatch-agent
-# 2. Create app directory and write Flask app + requirements
-mkdir -p /opt/webapp 
+# # 2. Create app directory and write Flask app + requirements
+mkdir -p /opt/webapp
 cat <<'EOF' > /opt/webapp/requirements.txt
 flask>=3.0.0
 gunicorn>=21.2.0
@@ -44,9 +44,19 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
 EOF
 
-# 3. Install Python dependencies
+# # 3. Install Python dependencies
 pip3 install --no-cache-dir -r /opt/webapp/requirements.txt
-# 4. Create systemd service for Gunicorn on port 5000
+# 4. Keep the local systemd journal persistent with a bounded retention window
+mkdir -p /etc/systemd/journald.conf.d
+cat <<'EOF' > /etc/systemd/journald.conf.d/retention.conf
+[Journal]
+Storage=persistent
+SystemMaxUse=200M
+SystemKeepFree=500M
+MaxRetentionSec=7day
+EOF
+systemctl restart systemd-journald
+# 5. Create systemd service for Gunicorn on port 5000
 cat <<'EOF' > /etc/systemd/system/webapp.service
 [Unit]
 Description=Gunicorn instance to serve Flask webapp
@@ -54,7 +64,9 @@ After=network.target
 [Service]
 User=root
 WorkingDirectory=/opt/webapp
-ExecStart=/usr/local/bin/gunicorn --workers 2 --bind 0.0.0.0:5000 app:app
+ExecStart=/usr/local/bin/gunicorn --workers 2 --bind 0.0.0.0:5000 --access-logfile - --error-logfile - app:app
+StandardOutput=journal
+StandardError=journal
 Restart=always
 RestartSec=3
 [Install]
@@ -64,7 +76,7 @@ systemctl daemon-reload
 systemctl enable webapp
 systemctl start webapp
 
-# 5. Start CloudWatch Agent fetching config directly from SSM Parameter Store
+# # 6. Start CloudWatch Agent fetching config directly from SSM Parameter Store
 /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
   -a fetch-config -m ec2 -s \
-  -c ssm:/ecs-advanced-webapp-prod/cloudwatch-agent-config || true
+  -c ssm:/__CW_AGENT_CONFIG_PARAMETER__ || true

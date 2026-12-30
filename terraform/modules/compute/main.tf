@@ -6,7 +6,11 @@ resource "aws_launch_template" "webapp" {
     name = var.ec2_instance_profile_name
   }
   vpc_security_group_ids = [var.ec2_security_group_id]
-  user_data              = filebase64(var.user_data_path)
+  user_data = base64encode(replace(
+    file(var.user_data_path),
+    "__CW_AGENT_CONFIG_PARAMETER__",
+    "${var.name_prefix}/cloudwatch-agent-config"
+  ))
   tag_specifications {
     resource_type = "instance"
     tags = {

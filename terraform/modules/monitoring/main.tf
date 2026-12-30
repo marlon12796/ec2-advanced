@@ -1,3 +1,21 @@
+# Application and bootstrap logs have separate retention policies.
+resource "aws_cloudwatch_log_group" "application" {
+  name              = "/webapp/application"
+  retention_in_days = 30
+  tags = {
+    Name = "webapp-application-logs"
+  }
+}
+
+
+resource "aws_cloudwatch_log_group" "user_data" {
+  name              = "/webapp/user-data"
+  retention_in_days = 7
+  tags = {
+    Name = "webapp-user-data-logs"
+  }
+}
+
 # 1. SSM Parameter for CloudWatch Agent Config (optional, created when path is provided)
 resource "aws_ssm_parameter" "cw_agent_config" {
   count = var.cw_agent_config_path != "" ? 1 : 0
